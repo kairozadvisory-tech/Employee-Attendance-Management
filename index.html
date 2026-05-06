@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Aglow Rec Solutions — Attendance Portal</title>
+<style>
+/* ══════════════════════════════════════════════
+   AGLOW REC SOLUTIONS — PROFESSIONAL THEME
+   Primary Blue  : #0066CC  (Aglow brand blue)
+   Accent Teal   : #1CAEE4  (logo teal)
+   Dark Navy     : #0A2D5E
+   White         : #FFFFFF
+   Surface       : #F4F8FC
+   Border        : #DCE8F5
+   Text          : #1A2B4A
+   Muted         : #6B7FA3
+══════════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#0066CC;--blue-dark:#004E99;--blue-light:#E8F2FF;
+  --teal:#1CAEE4;--teal-light:#E3F7FD;
+  --navy:#0A2D5E;--navy-dark:#071E3D;
+  --green:#16A34A;--green-light:#DCFCE7;
+  --red:#DC2626;--red-light:#FEE2E2;
+  --amber:#D97706;--amber-light:#FEF3C7;
+  --white:#FFFFFF;--surface:#F4F8FC;--surface2:#EBF2FA;
+  --border:#DCE8F5;--border2:#C5D8EE;
+  --text:#1A2B4A;--text2:#4A5E7A;--muted:#8097B8;
+  --shadow:0 1px 3px rgba(0,102,204,0.08),0 2px 8px rgba(0,102,204,0.05);
+  --shadow-md:0 4px 16px rgba(0,102,204,0.12),0 2px 6px rgba(0,102,204,0.06);
+  --radius:10px;--radius-lg:14px;
+}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--surface);color:var(--text);min-height:100vh;font-size:14px}
+h1,h2,h3,h4{font-weight:700;color:var(--navy)}
+input,select,textarea,button{font-family:inherit;font-size:14px}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ─── LOGIN ─────────────────────────────────── */
+#login-screen{display:flex;min-height:100vh;align-items:stretch}
+.login-left{width:54%;background:linear-gradient(145deg,var(--navy-dark) 0%,var(--navy) 45%,#0B4A8C 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px;position:relative;overflow:hidden}
+.login-left::before{content:'';position:absolute;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;background:rgba(28,174,228,0.08);pointer-events:none}
+.login-left::after{content:'';position:absolute;bottom:-100px;left:-80px;width:350px;height:350px;border-radius:50%;background:rgba(0,102,204,0.1);pointer-events:none}
+.login-hero{position:relative;z-index:1;text-align:center;color:white;max-width:380px}
+.login-hero img{height:60px;filter:brightness(0) invert(1);margin-bottom:28px}
+.login-hero h2{font-size:28px;font-weight:800;margin-bottom:12px;color:white}
+.login-hero p{font-size:15px;color:rgba(255,255,255,0.65);line-height:1.7}
+.login-features{margin-top:36px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.login-feat{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.8);font-size:13px}
+.login-feat-icon{width:32px;height:32px;background:rgba(28,174,228,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.login-right{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 48px;background:white}
+.login-form{width:100%;max-width:380px}
+.login-form .brand{margin-bottom:32px}
+.login-form .brand img{height:42px;object-fit:contain}
+.login-form h3{font-size:24px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.login-form .subtitle{color:var(--muted);font-size:14px;margin-bottom:28px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:11px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:11px 14px;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,102,204,0.1);background:white}
+.btn-login{background:linear-gradient(135deg,var(--blue),var(--blue-dark));border:none;border-radius:var(--radius);padding:13px;color:white;font-weight:700;font-size:15px;width:100%;letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,102,204,0.35);transition:all .2s}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,102,204,0.4)}
+.login-divider{text-align:center;margin:20px 0;position:relative;color:var(--muted);font-size:12px}
+.login-divider::before,.login-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border)}
+.login-divider::before{left:0}.login-divider::after{right:0}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.demo-btn{background:var(--surface);border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;text-align:left;cursor:pointer;transition:all .2s}
+.demo-btn:hover{border-color:var(--blue);background:var(--blue-light)}
+.demo-btn .db-role{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.demo-btn .db-email{font-size:12px;color:var(--navy);font-weight:600}
+.login-err{background:#FEF2F2;border:1.5px solid #FECACA;border-radius:9px;padding:10px 14px;color:var(--red);font-size:13px;margin-bottom:14px;display:none}
+
+/* ─── APP SHELL ─────────────────────────────── */
+#app{display:none;min-height:100vh}
+#app.active{display:flex}
+.sidebar{width:250px;background:var(--navy-dark);display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;z-index:200;box-shadow:3px 0 16px rgba(7,30,61,0.25)}
+.sb-logo{padding:20px 18px;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:10px}
+.sb-logo img{height:34px;filter:brightness(0) invert(1);object-fit:contain}
+.sb-user{padding:16px 18px;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:11px}
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:13px;text-transform:uppercase}
+.sb-user .u-name{font-size:13px;font-weight:700;color:rgba(255,255,255,0.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-user .u-role{font-size:11px;color:rgba(255,255,255,0.38);margin-top:1px}
+nav{padding:12px 10px;flex:1}
+.nav-section{font-size:10px;color:rgba(255,255,255,0.28);text-transform:uppercase;letter-spacing:.12em;padding:14px 12px 6px;font-weight:700}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:9px;border:none;background:transparent;color:rgba(255,255,255,0.5);font-size:13px;cursor:pointer;margin-bottom:2px;text-align:left;transition:all .15s;font-weight:500}
+.nav-btn:hover{color:rgba(255,255,255,0.88);background:rgba(255,255,255,0.07)}
+.nav-btn.active{background:rgba(0,102,204,0.28);color:white;font-weight:700}
+.nav-btn.active .nav-dot{background:var(--teal)}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:transparent;margin-left:auto;flex-shrink:0}
+.nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.sb-footer{padding:12px 10px;border-top:1px solid rgba(255,255,255,0.07)}
+.btn-logout{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:9px;border:none;background:transparent;color:rgba(255,255,255,0.4);font-size:13px;cursor:pointer;transition:all .15s}
+.btn-logout:hover{background:rgba(220,38,38,0.15);color:#FCA5A5}
+
+/* ─── MAIN ───────────────────────────────────── */
+.main{margin-left:250px;flex:1;background:var(--surface);min-height:100vh}
+.topbar{background:white;border-bottom:1.5px solid var(--border);padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.topbar-left h2{font-size:18px;font-weight:800;color:var(--navy)}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.time-box{text-align:right}
+.time-box .time{font-size:13px;font-weight:700;color:var(--navy)}
+.time-box .date{font-size:11px;color:var(--muted)}
+.content{padding:28px}
+
+/* ─── CARDS ──────────────────────────────────── */
+.card{background:white;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:22px;margin-bottom:20px;box-shadow:var(--shadow)}
+.card-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.card-accent{border-left:4px solid var(--blue)}
+.card-teal{border-left:4px solid var(--teal)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat-card{background:white;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat-blue::after{background:var(--blue)}.stat-teal::after{background:var(--teal)}
+.stat-green::after{background:var(--green)}.stat-amber::after{background:var(--amber)}
+.stat-val{font-size:34px;font-weight:900;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:6px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.stat-icon{position:absolute;top:18px;right:18px;font-size:24px;opacity:.12}
+
+/* ─── TABLE ──────────────────────────────────── */
+.tbl-wrap{overflow-x:auto;border-radius:10px;border:1.5px solid var(--border)}
+table{width:100%;border-collapse:collapse}
+thead{position:sticky;top:0;z-index:1}
+th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:11px 16px;text-align:left;border-bottom:1.5px solid var(--border);font-weight:700;white-space:nowrap}
+td{padding:13px 16px;border-bottom:1px solid var(--surface2);font-size:13px;color:var(--text2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--blue-light)}
+.td-emp{display:flex;align-items:center;gap:10px}
+.td-name{font-weight:700;color:var(--navy);font-size:13px}
+.td-sub{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* ─── BADGES ─────────────────────────────────── */
+.badge{border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;display:inline-block;white-space:nowrap;letter-spacing:.02em}
+.b-green{background:var(--green-light);color:#15803D}
+.b-red{background:var(--red-light);color:var(--red)}
+.b-amber{background:var(--amber-light);color:var(--amber)}
+.b-blue{background:var(--blue-light);color:var(--blue-dark)}
+.b-teal{background:var(--teal-light);color:#0E7490}
+.b-gray{background:var(--surface2);color:var(--muted)}
+.b-navy{background:#E8EDF5;color:var(--navy)}
+
+/* ─── BUTTONS ────────────────────────────────── */
+.btn{border:none;border-radius:9px;padding:10px 20px;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn-primary{background:var(--blue);color:white;box-shadow:0 2px 8px rgba(0,102,204,0.28)}
+.btn-primary:hover{background:var(--blue-dark);box-shadow:0 4px 14px rgba(0,102,204,0.35);transform:translateY(-1px)}
+.btn-secondary{background:white;border:1.5px solid var(--border);color:var(--text2)}
+.btn-secondary:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.btn-danger{background:var(--red-light);color:var(--red);border:1.5px solid #FECACA}
+.btn-danger:hover{background:#FEE2E2}
+.btn-success{background:var(--green-light);color:#15803D;border:1.5px solid #BBF7D0}
+.btn-success:hover{background:#DCFCE7}
+.btn-info{background:var(--teal-light);color:#0E7490;border:1.5px solid #BAE6FD}
+.btn-info:hover{background:#E0F2FE}
+.btn-sm{padding:6px 14px;font-size:12px;border-radius:7px}
+.btn-clockin{background:linear-gradient(135deg,var(--blue),var(--teal));color:white;border:none;border-radius:12px;padding:14px 36px;font-weight:800;font-size:16px;box-shadow:0 4px 16px rgba(0,102,204,0.35);transition:all .2s}
+.btn-clockin:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,102,204,0.42)}
+.btn-clockout{background:var(--navy);color:white;border:none;border-radius:12px;padding:14px 36px;font-weight:800;font-size:16px;box-shadow:0 4px 16px rgba(10,45,94,0.3);transition:all .2s}
+.btn-clockout:hover{background:var(--navy-dark);transform:translateY(-2px)}
+
+/* ─── MISC ───────────────────────────────────── */
+.success-msg{background:var(--green-light);border:1.5px solid #BBF7D0;border-radius:9px;padding:11px 15px;color:#15803D;font-size:13px;font-weight:600;margin-top:12px}
+.err-msg{background:var(--red-light);border:1.5px solid #FECACA;border-radius:9px;padding:11px 15px;color:var(--red);font-size:13px;font-weight:600;margin-top:10px;display:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.page{display:none}.page.active{display:block}
+.tab-bar{display:flex;gap:4px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:5px;width:fit-content;margin-bottom:20px}
+.tab{padding:8px 20px;border-radius:8px;border:none;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-weight:600;transition:all .15s}
+.tab.active{background:var(--blue);color:white;box-shadow:0 2px 8px rgba(0,102,204,0.3)}
+.filter-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.filter-bar .form-group{margin:0;flex:1;min-width:140px}
+.dur-pill{background:var(--teal-light);border:1.5px solid var(--border2);border-radius:8px;padding:9px 14px;font-size:13px;color:#0E7490;font-weight:700;margin-bottom:14px;display:none}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.page-header h2{font-size:20px;font-weight:800;color:var(--navy)}
+.empty-state{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty-state .empty-icon{font-size:40px;margin-bottom:12px}
+.empty-state p{font-size:14px}
+.info-row{display:flex;gap:24px;margin-top:12px;flex-wrap:wrap}
+.info-item .lbl{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.info-item .val{font-size:18px;font-weight:800;color:var(--navy)}
+.progress-bar{background:var(--surface2);border-radius:4px;height:6px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:4px;transition:width .5s}
+.notification-dot{display:inline-block;width:8px;height:8px;background:var(--amber);border-radius:50%;margin-left:6px;vertical-align:middle;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* ─── MODAL ──────────────────────────────────── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,45,94,0.5);z-index:999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}
+.modal-overlay.open{display:flex}
+.modal{background:white;border-radius:16px;padding:28px;width:100%;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,0.2);position:relative;max-height:90vh;overflow-y:auto}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.modal-header h3{font-size:18px;font-weight:800;color:var(--navy)}
+.modal-close{background:var(--surface);border:none;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--surface2);color:var(--text)}
+.confirm-modal-inner{text-align:center;padding:8px 0}
+.confirm-modal-inner .icon{font-size:44px;margin-bottom:14px}
+.confirm-modal-inner h4{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.confirm-modal-inner p{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6}
+.confirm-modal-inner .actions{display:flex;gap:10px;justify-content:center}
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media(max-width:900px){
+  .login-left{display:none}
+  .login-right{padding:28px 24px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .sidebar{width:200px}
+  .main{margin-left:200px}
+  .two-col,.three-col{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .sidebar{transform:translateX(-100%);transition:transform .2s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div id="login-screen">
+  <div class="login-left">
+    <div class="login-hero">
+      <img src="data:image/png;base64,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" alt="Aglow Rec Solutions" onerror="this.style.display='none'">
+      <h2>Attendance Management Portal</h2>
+      <p>Streamline your workforce attendance, leave management, and HR operations in one place.</p>
+      <div class="login-features">
+        <div class="login-feat"><div class="login-feat-icon">⏱</div><span>Real-time clock in &amp; clock out tracking</span></div>
+        <div class="login-feat"><div class="login-feat-icon">📋</div><span>Leave applications with approval workflow</span></div>
+        <div class="login-feat"><div class="login-feat-icon">📊</div><span>12 months of historical attendance data</span></div>
+        <div class="login-feat"><div class="login-feat-icon">👥</div><span>Complete employee management</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-form">
+      <div class="brand"><img src="data:image/png;base64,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" alt="Aglow Rec Solutions" onerror="this.innerHTML='<strong style=font-size:18px;color:#0A2D5E>AGLOW REC SOLUTIONS</strong>'"></div>
+      <h3>Welcome Back</h3>
+      <p class="subtitle">Sign in to access your attendance portal</p>
+      <div id="login-err" class="login-err"></div>
+      <div class="form-group"><label>Email Address</label>
+        <input id="li-email" type="email" placeholder="your@aglowrec.in" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="form-group"><label>Password</label>
+        <input id="li-pass" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="btn-login" id="login-btn" onclick="doLogin()">Sign In →</button>
+      <div class="login-divider">Quick Demo Access</div>
+      <div class="demo-grid">
+        <button class="demo-btn" onclick="fillDemo('admin@aglowrec.in','admin123')"><div class="db-role">Admin</div><div class="db-email">admin@aglowrec.in</div></button>
+        <button class="demo-btn" onclick="fillDemo('rahul@aglowrec.in','emp123')"><div class="db-role">Employee</div><div class="db-email">rahul@aglowrec.in</div></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ APP ══════════ -->
+<div id="app">
+  <div class="sidebar" id="sidebar">
+    <div class="sb-logo">
+      <img src="data:image/png;base64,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" alt="Aglow" onerror="this.outerHTML='<span style=color:#1CAEE4;font-weight:900;font-size:15px>AGLOW</span>'">
+    </div>
+    <div class="sb-user">
+      <div class="avatar" id="sb-av" style="width:38px;height:38px"></div>
+      <div style="overflow:hidden;flex:1"><div class="u-name" id="sb-name"></div><div class="u-role" id="sb-role"></div></div>
+    </div>
+    <nav id="sb-nav"></nav>
+    <div class="sb-footer">
+      <button class="btn-logout" onclick="logout()"><span class="nav-icon">⏻</span> Sign Out</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <h2 id="page-title">Dashboard</h2>
+      </div>
+      <div class="topbar-right">
+        <div class="time-box"><div class="time" id="live-time"></div><div class="date" id="live-date"></div></div>
+        <div class="avatar" id="top-av" style="width:34px;height:34px"></div>
+      </div>
+    </div>
+    <div class="content">
+      <div id="page-dashboard" class="page"></div>
+      <div id="page-my-attendance" class="page"></div>
+      <div id="page-apply-leave" class="page"></div>
+      <div id="page-admin-dashboard" class="page"></div>
+      <div id="page-all-attendance" class="page"></div>
+      <div id="page-leave-requests" class="page"></div>
+      <div id="page-employees" class="page"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EDIT EMPLOYEE MODAL ══════════ -->
+<div id="modal-edit" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-edit-title">Edit Employee</h3>
+      <button class="modal-close" onclick="closeModal('modal-edit')">✕</button>
+    </div>
+    <input type="hidden" id="me-id">
+    <div class="two-col">
+      <div class="form-group"><label>Full Name *</label><input id="me-name"></div>
+      <div class="form-group"><label>Email Address *</label><input id="me-email" type="email"></div>
+      <div class="form-group"><label>Department</label>
+        <select id="me-dept"><option>Recruitment</option><option>HR</option><option>Operations</option><option>Finance</option><option>IT</option><option>Management</option><option>Business Development</option></select>
+      </div>
+      <div class="form-group"><label>Phone Number</label><input id="me-phone" placeholder="+91 XXXXXXXXXX"></div>
+      <div class="form-group"><label>Joining Date</label><input id="me-join" type="date"></div>
+      <div class="form-group"><label>New Password <span style="color:var(--muted);font-weight:400">(blank = keep)</span></label><input id="me-pass" type="password" placeholder="Leave blank to keep current"></div>
+    </div>
+    <div id="me-err" class="err-msg"></div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn btn-primary" onclick="saveEmployee()">💾 Save Changes</button>
+      <button class="btn btn-secondary" onclick="closeModal('modal-edit')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CONFIRM DELETE MODAL ══════════ -->
+<div id="modal-confirm" class="modal-overlay">
+  <div class="modal" style="max-width:400px">
+    <div class="confirm-modal-inner">
+      <div class="icon">🗑️</div>
+      <h4>Remove Employee?</h4>
+      <p id="confirm-msg">This will permanently remove this employee and all their data.</p>
+      <div class="actions">
+        <button class="btn btn-danger" onclick="confirmDelete()">Yes, Remove</button>
+        <button class="btn btn-secondary" onclick="closeModal('modal-confirm')">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// AGLOW REC SOLUTIONS — ATTENDANCE PORTAL
+// Frontend JavaScript
+// ══════════════════════════════════════════════
+
+let TOKEN = localStorage.getItem('aglow_token');
+let CURRENT_USER = JSON.parse(localStorage.getItem('aglow_user') || 'null');
+let LEAVE_TAB = 'Pending';
+let deleteTargetId = null;
+
+// ── API helper ───────────────────────────────
+async function api(method, path, body) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (TOKEN) opts.headers['Authorization'] = 'Bearer ' + TOKEN;
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch('/api' + path, opts);
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || 'Request failed');
+  return d;
+}
+
+// ── Helpers ──────────────────────────────────
+const today = () => new Date().toISOString().split('T')[0];
+const fmtDate = d => { if(!d||d==='--') return '--'; try{ return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); }catch(e){return d;} };
+const fmtTime = iso => { if(!iso) return '--'; try{ return new Date(iso).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}); }catch(e){return '--';} };
+const diffHrs = (a,b) => { if(!a||!b) return '--'; return ((new Date(b)-new Date(a))/3600000).toFixed(1)+'h'; };
+const daysBetween = (a,b) => { if(!a||!b) return 1; return Math.max(1,Math.round((new Date(b)-new Date(a))/86400000)+1); };
+const initials = n => (n||'?').trim().split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+const AV = [{bg:'#EEF2FF',fg:'#3730A3'},{bg:'#E0F2FE',fg:'#0369A1'},{bg:'#F0FDF4',fg:'#15803D'},
+            {bg:'#FFF7ED',fg:'#C2410C'},{bg:'#FDF4FF',fg:'#7E22CE'},{bg:'#FEF2F2',fg:'#DC2626'}];
+function avStyle(name,size){ const c=AV[(name||'?').charCodeAt(0)%6]; return `width:${size}px;height:${size}px;background:${c.bg};color:${c.fg};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:${Math.round(size*.35)}px;flex-shrink:0;border-radius:50%;`; }
+function avHTML(name,size){ return `<div style="${avStyle(name,size)}">${initials(name)}</div>`; }
+
+function badge(status){
+  const m={Present:'b-green',Absent:'b-red','Half Day':'b-amber',Approved:'b-green',Rejected:'b-red',Pending:'b-amber','Checked In':'b-teal','Checked Out':'b-navy','Not In':'b-gray'};
+  return `<span class="badge ${m[status]||'b-gray'}">${status}</span>`;
+}
+
+function showErr(elId, msg){ const e=document.getElementById(elId); if(e){ e.textContent=msg; e.style.display='block'; setTimeout(()=>e.style.display='none',5000); } }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); }));
+
+// ── Clock ─────────────────────────────────────
+function startClock(){
+  const tick=()=>{
+    const n=new Date();
+    const t=document.getElementById('live-time'),d=document.getElementById('live-date');
+    if(t) t.textContent=n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+    if(d) d.textContent=n.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+  };
+  tick(); setInterval(tick,1000);
+}
+
+// ── Login ─────────────────────────────────────
+function fillDemo(e,p){ document.getElementById('li-email').value=e; document.getElementById('li-pass').value=p; }
+async function doLogin(){
+  const email=document.getElementById('li-email').value.trim();
+  const pass=document.getElementById('li-pass').value;
+  const btn=document.getElementById('login-btn');
+  const err=document.getElementById('login-err');
+  err.style.display='none'; btn.textContent='Signing in…'; btn.disabled=true;
+  try{
+    const res = await api('POST','/auth/login',{email,password:pass});
+    TOKEN=res.token; CURRENT_USER=res.user;
+    localStorage.setItem('aglow_token',TOKEN);
+    localStorage.setItem('aglow_user',JSON.stringify(CURRENT_USER));
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('app').classList.add('active');
+    setupSidebar(); startClock();
+    if(CURRENT_USER.role==='admin') showPage('admin-dashboard'); else showPage('dashboard');
+  }catch(e){ err.style.display='block'; err.textContent='⚠ '+e.message; }
+  btn.textContent='Sign In →'; btn.disabled=false;
+}
+function logout(){
+  TOKEN=null; CURRENT_USER=null;
+  localStorage.removeItem('aglow_token'); localStorage.removeItem('aglow_user');
+  document.getElementById('app').classList.remove('active');
+  document.getElementById('login-screen').style.display='flex';
+}
+// Auto-login if token exists
+if(TOKEN && CURRENT_USER){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').classList.add('active');
+  setupSidebar(); startClock();
+  if(CURRENT_USER.role==='admin') showPage('admin-dashboard'); else showPage('dashboard');
+}
+
+// ── Sidebar ───────────────────────────────────
+function setupSidebar(){
+  const u=CURRENT_USER;
+  const setSb=(id,s)=>{ const el=document.getElementById(id); if(el){ el.setAttribute('style',s); el.textContent=initials(u.name); } };
+  setSb('sb-av',avStyle(u.name,38)); setSb('top-av',avStyle(u.name,34));
+  document.getElementById('sb-name').textContent=u.name;
+  document.getElementById('sb-role').textContent=u.role==='admin'?'Administrator':u.dept||'Employee';
+  const empNav=[{id:'dashboard',icon:'🏠',label:'Dashboard'},{id:'my-attendance',icon:'⏱',label:'My Attendance'},{id:'apply-leave',icon:'📋',label:'Leave Management'}];
+  const adminNav=[{id:'admin-dashboard',icon:'🏠',label:'Dashboard'},{id:'all-attendance',icon:'⏱',label:'Attendance'},{id:'leave-requests',icon:'📋',label:'Leave Requests'},{id:'employees',icon:'👥',label:'Employees'}];
+  const nav=u.role==='admin'?adminNav:empNav;
+  document.getElementById('sb-nav').innerHTML='<div class="nav-section">Navigation</div>'+nav.map(n=>`<button class="nav-btn" id="nav-${n.id}" onclick="showPage('${n.id}')"><span class="nav-icon">${n.icon}</span>${n.label}<span class="nav-dot"></span></button>`).join('');
+}
+
+// ── Navigation ────────────────────────────────
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg) pg.classList.add('active');
+  const nb=document.getElementById('nav-'+id);
+  if(nb) nb.classList.add('active');
+  const titles={dashboard:'My Dashboard','my-attendance':'My Attendance','apply-leave':'Leave Management','admin-dashboard':'Admin Dashboard','all-attendance':'Attendance Records','leave-requests':'Leave Requests','employees':'Employee Management'};
+  document.getElementById('page-title').textContent=titles[id]||'';
+  renderPage(id);
+}
+function renderPage(id){
+  if(id==='dashboard') renderEmpDash();
+  else if(id==='my-attendance') renderMyAtt();
+  else if(id==='apply-leave') renderApplyLeave();
+  else if(id==='admin-dashboard') renderAdminDash();
+  else if(id==='all-attendance') renderAllAtt();
+  else if(id==='leave-requests') renderLeaveReq();
+  else if(id==='employees') renderEmployees();
+}
+
+// ══════════════════════════════════════════════
+// EMPLOYEE PAGES
+// ══════════════════════════════════════════════
+
+async function renderEmpDash(){
+  const el=document.getElementById('page-dashboard');
+  el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)">Loading…</div>';
+  try{
+    const [att,lvs]=await Promise.all([api('GET','/attendance'),api('GET','/leaves')]);
+    const todayAtt=att.find(a=>a.date===today());
+    const month=today().slice(0,7);
+    const present=att.filter(a=>a.date.startsWith(month)).length;
+    const approved=lvs.filter(l=>l.status==='Approved').length;
+    const pending=lvs.filter(l=>l.status==='Pending').length;
+    const hr=new Date().getHours();
+    const greet=hr<12?'Morning':hr<17?'Afternoon':'Evening';
+    const todayStatus=todayAtt?(todayAtt.checkOut?'Checked Out':'Checked In'):'Not In';
+    const recent=att.slice(0,8).map(a=>`<tr>
+      <td>${fmtDate(a.date)}</td>
+      <td>${new Date(a.date).toLocaleDateString('en-IN',{weekday:'short'})}</td>
+      <td>${fmtTime(a.checkIn)}</td><td>${fmtTime(a.checkOut)}</td>
+      <td style="font-weight:700;color:var(--navy)">${diffHrs(a.checkIn,a.checkOut)}</td>
+      <td>${badge(a.status)}</td></tr>`).join('');
+    el.innerHTML=`
+      <div class="card card-accent">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          ${avHTML(CURRENT_USER.name,52)}
+          <div><div style="font-size:22px;font-weight:900;color:var(--navy)">Good ${greet}, ${CURRENT_USER.name.split(' ')[0]}! 👋</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:3px">${CURRENT_USER.dept||''} · ${fmtDate(today())}</div></div>
+          <div style="margin-left:auto;text-align:right">${badge(todayStatus)}
+            ${todayAtt?`<div style="font-size:11px;color:var(--muted);margin-top:5px">In: ${fmtTime(todayAtt.checkIn)}${todayAtt.checkOut?' · Out: '+fmtTime(todayAtt.checkOut):''}</div>`
+            :'<div style="font-size:11px;color:var(--muted);margin-top:5px">Not clocked in today</div>'}
+          </div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card stat-blue"><div class="stat-icon">📅</div><div class="stat-val">${present}</div><div class="stat-lbl">Present This Month</div></div>
+        <div class="stat-card stat-teal"><div class="stat-icon">📋</div><div class="stat-val">${lvs.length}</div><div class="stat-lbl">Total Applied Leaves</div></div>
+        <div class="stat-card stat-green"><div class="stat-icon">✅</div><div class="stat-val">${approved}</div><div class="stat-lbl">Approved Leaves</div></div>
+        <div class="stat-card stat-amber"><div class="stat-icon">⏳</div><div class="stat-val">${pending}</div><div class="stat-lbl">Pending Approval</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📆 Recent Attendance</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Day</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th></tr></thead>
+        <tbody>${recent||'<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">⏱</div><p>No records yet. Head to <strong>My Attendance</strong> to clock in.</p></div></td></tr>'}</tbody></table></div>
+      </div>`;
+  }catch(e){ el.innerHTML=`<div class="empty-state"><div class="empty-icon">⚠️</div><p>${e.message}</p></div>`; }
+}
+
+async function renderMyAtt(){
+  const el=document.getElementById('page-my-attendance');
+  const monthSel=el.dataset.month||today().slice(0,7);
+  el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)">Loading…</div>';
+  try{
+    const att=await api('GET',`/attendance?month=${monthSel}`);
+    const todayAtt=att.find(a=>a.date===today())||await api('GET',`/attendance?date=${today()}`).then(r=>r[0]).catch(()=>null);
+    const rows=att.map(a=>`<tr>
+      <td>${fmtDate(a.date)}</td>
+      <td style="color:var(--muted)">${new Date(a.date).toLocaleDateString('en-IN',{weekday:'short'})}</td>
+      <td>${fmtTime(a.checkIn)}</td><td>${fmtTime(a.checkOut)}</td>
+      <td style="font-weight:700;color:var(--navy)">${diffHrs(a.checkIn,a.checkOut)}</td>
+      <td>${badge(a.status)}</td></tr>`).join('');
+    const isToday=monthSel===today().slice(0,7);
+    const todA=isToday?att.find(a=>a.date===today()):null;
+    el.dataset.month=monthSel;
+    el.innerHTML=`
+      ${isToday?`<div class="card card-accent">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
+          <div>
+            <div style="font-size:16px;font-weight:900;color:var(--navy);margin-bottom:4px">Today's Attendance</div>
+            <div style="font-size:13px;color:var(--muted)">${fmtDate(today())}</div>
+            <div class="info-row">
+              <div class="info-item"><div class="lbl">Check In</div><div class="val">${fmtTime(todA?.checkIn)||'--:--'}</div></div>
+              <div class="info-item"><div class="lbl">Check Out</div><div class="val">${fmtTime(todA?.checkOut)||'--:--'}</div></div>
+              ${todA?.checkIn&&todA?.checkOut?`<div class="info-item"><div class="lbl">Total Hours</div><div class="val" style="color:var(--blue)">${diffHrs(todA.checkIn,todA.checkOut)}</div></div>`:''}
+            </div>
+          </div>
+          <div id="clock-btn-area">
+            ${!todA?`<button class="btn-clockin" onclick="doClock('in')">⏱ Clock In</button>`:''}
+            ${todA&&!todA.checkOut?`<button class="btn-clockout" onclick="doClock('out')">⏹ Clock Out</button>`:''}
+            ${todA?.checkOut?badge('Checked Out'):''}
+          </div>
+        </div>
+        <div id="clock-msg"></div>
+      </div>`:''}
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+          <div class="card-title" style="margin:0">📋 Attendance History</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <select id="att-month-sel" style="background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:13px;font-weight:600" onchange="document.getElementById('page-my-attendance').dataset.month=this.value;renderMyAtt()">
+              ${getMonthOptions(monthSel)}
+            </select>
+            <span class="badge b-navy">${att.length} day(s)</span>
+          </div>
+        </div>
+        <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Day</th><th>Check In</th><th>Check Out</th><th>Total Hours</th><th>Status</th></tr></thead>
+        <tbody>${rows||'<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📭</div><p>No attendance records for this month.</p></div></td></tr>'}</tbody></table></div>
+      </div>`;
+  }catch(e){ el.innerHTML=`<div class="empty-state"><div class="empty-icon">⚠️</div><p>${e.message}</p></div>`; }
+}
+
+async function doClock(type){
+  const area=document.getElementById('clock-btn-area');
+  const msgEl=document.getElementById('clock-msg');
+  if(area) area.innerHTML='<span style="color:var(--muted);font-size:13px">Processing…</span>';
+  try{
+    await api('PUT', type==='in'?'/attendance/checkin':'/attendance/checkout', {});
+  }catch(e){
+    if(type==='in') await api('POST','/attendance/checkin',{});
+  }
+  if(msgEl) msgEl.innerHTML=`<div class="success-msg">✓ ${type==='in'?'Checked in':'Checked out'} successfully!</div>`;
+  setTimeout(()=>renderMyAtt(),1500);
+}
+
+async function renderApplyLeave(){
+  const el=document.getElementById('page-apply-leave');
+  el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)">Loading…</div>';
+  const tab=el.dataset.tab||'apply';
+  try{
+    const lvs=await api('GET','/leaves');
+    const pending=lvs.filter(l=>l.status==='Pending').length;
+    const approved=lvs.filter(l=>l.status==='Approved').length;
+    const rejected=lvs.filter(l=>l.status==='Rejected').length;
+    const filtered=tab==='all'?lvs:tab==='pending'?lvs.filter(l=>l.status==='Pending'):tab==='approved'?lvs.filter(l=>l.status==='Approved'):lvs.filter(l=>l.status==='Rejected');
+    const rows=filtered.map(l=>`<tr>
+      <td><span class="badge b-navy" style="font-size:11px">${l.type}</span></td>
+      <td>${fmtDate(l.from)}</td><td>${fmtDate(l.to)}</td>
+      <td style="font-weight:800;color:var(--navy)">${l.days}</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2)">${l.reason}</td>
+      <td>${badge(l.status)}</td>
+      <td style="color:var(--muted);font-size:12px">${fmtDate(l.appliedOn?.split('T')[0])}</td></tr>`).join('');
+    el.dataset.tab=tab;
+    el.innerHTML=`
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+        <div class="card">
+          <div class="card-title">📝 New Leave Application</div>
+          <div class="form-group"><label>Leave Type</label>
+            <select id="lv-type"><option>Casual Leave</option><option>Sick Leave</option><option>Earned Leave</option><option>Maternity Leave</option><option>Paternity Leave</option><option>Unpaid Leave</option></select>
+          </div>
+          <div class="two-col">
+            <div class="form-group"><label>From Date</label><input id="lv-from" type="date" min="${today()}" oninput="calcDur()"></div>
+            <div class="form-group"><label>To Date</label><input id="lv-to" type="date" min="${today()}" oninput="calcDur()"></div>
+          </div>
+          <div id="lv-dur" class="dur-pill"></div>
+          <div class="form-group"><label>Reason for Leave</label><textarea id="lv-reason" rows="3" placeholder="Please provide a brief reason for your leave request..."></textarea></div>
+          <div id="lv-err" class="err-msg"></div>
+          <div id="lv-ok" class="success-msg" style="display:none"></div>
+          <button class="btn btn-primary" style="width:100%;padding:13px;margin-top:6px" onclick="submitLeave()">📤 Submit Application</button>
+        </div>
+        <div>
+          <div class="card" style="background:linear-gradient(145deg,var(--navy-dark),var(--navy));border:none;color:white">
+            <div style="font-size:15px;font-weight:800;color:white;margin-bottom:18px">📊 Leave Balance</div>
+            ${[{t:'Casual Leave',max:12},{t:'Sick Leave',max:10},{t:'Earned Leave',max:15}].map(({t,max})=>{
+              const taken=lvs.filter(l=>l.type===t&&l.status==='Approved').reduce((s,l)=>s+l.days,0);
+              const rem=Math.max(0,max-taken);
+              const pct=Math.round((rem/max)*100);
+              return `<div style="margin-bottom:18px">
+                <div style="display:flex;justify-content:space-between;margin-bottom:7px">
+                  <span style="font-size:13px;color:rgba(255,255,255,0.8)">${t}</span>
+                  <span style="font-size:13px;font-weight:800;color:${rem>5?'#4ADE80':'#FB923C'}">${rem} / ${max} days</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${rem>5?'#4ADE80':'#F97316'}"></div></div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="card">
+            <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+              ${[['apply','Apply New','b-blue'],['all','All ('+lvs.length+')','b-gray'],['pending','Pending ('+pending+')','b-amber'],['approved','Approved ('+approved+')','b-green'],['rejected','Rejected ('+rejected+')','b-red']].map(([v,l,c])=>`<button class="badge ${c}" style="cursor:pointer;border:none;padding:6px 12px;font-size:11px${tab===v?';outline:2px solid var(--blue);outline-offset:1px':''}" onclick="document.getElementById('page-apply-leave').dataset.tab='${v}';renderApplyLeave()">${l}</button>`).join('')}
+            </div>
+            <div class="tbl-wrap"><table><thead><tr><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Status</th><th>Applied</th></tr></thead>
+            <tbody>${rows||'<tr><td colspan="7"><div class="empty-state" style="padding:20px"><p>No leave applications yet</p></div></td></tr>'}</tbody></table></div>
+          </div>
+        </div>
+      </div>`;
+  }catch(e){ el.innerHTML=`<div class="empty-state"><div class="empty-icon">⚠️</div><p>${e.message}</p></div>`; }
+}
+function calcDur(){
+  const f=document.getElementById('lv-from')?.value,t=document.getElementById('lv-to')?.value;
+  const d=document.getElementById('lv-dur');
+  if(f&&t&&d){ d.style.display='block'; d.textContent='📅 Duration: '+daysBetween(f,t)+' working day(s)'; }
+}
+async function submitLeave(){
+  const type=document.getElementById('lv-type').value;
+  const from=document.getElementById('lv-from').value;
+  const to=document.getElementById('lv-to').value;
+  const reason=document.getElementById('lv-reason').value.trim();
+  const errEl=document.getElementById('lv-err'); const okEl=document.getElementById('lv-ok');
+  errEl.style.display='none'; okEl.style.display='none';
+  if(!from||!to||!reason){ errEl.textContent='Please fill all fields including dates and reason.'; errEl.style.display='block'; return; }
+  try{
+    await api('POST','/leaves',{type,from,to,reason});
+    okEl.style.display='block'; okEl.textContent='✓ Leave application submitted successfully! Awaiting approval.';
+    document.getElementById('lv-from').value=''; document.getElementById('lv-to').value=''; document.getElementById('lv-reason').value='';
+    document.getElementById('lv-dur').style.display='none';
+    setTimeout(()=>renderApplyLeave(),2000);
+  }catch(e){ errEl.textContent=e.message; errEl.style.display='block'; }
+}
+
+// ══════════════════════════════════════════════
+// ADMIN PAGES
+// ══════════════════════════════════════════════
+
+async function renderAdminDash(){
+  const el=document.getElementById('page-admin-dashboard');
+  el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)">Loading…</div>';
+  try{
+    const [stats,att,lvs]=await Promise.all([api('GET','/stats'),api('GET',`/attendance?date=${today()}`),api('GET','/leaves?status=Pending')]);
+    const emps=await api('GET','/employees');
+    const todayRows=emps.map(emp=>{
+      const a=att.find(x=>x.empId===emp.id);
+      const st=a?(a.checkOut?'Checked Out':'Checked In'):'Not In';
+      return `<tr><td><div class="td-emp">${avHTML(emp.name,30)}<div><div class="td-name">${emp.name}</div></div></div></td>
+        <td><span class="badge b-navy">${emp.dept}</span></td>
+        <td>${fmtTime(a?.checkIn)}</td><td>${fmtTime(a?.checkOut)}</td>
+        <td style="font-weight:700;color:var(--navy)">${diffHrs(a?.checkIn,a?.checkOut)}</td>
+        <td>${badge(st)}</td></tr>`;
+    }).join('');
+    const lvCards=lvs.slice(0,4).map(l=>`
+      <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+        ${avHTML(l.empName,34)}
+        <div style="flex:1;min-width:200px">
+          <div style="font-weight:700;color:var(--navy);font-size:14px">${l.empName} <span style="color:var(--muted);font-weight:400">— ${l.type}</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">${fmtDate(l.from)} → ${fmtDate(l.to)} · ${l.days} day(s) · "${l.reason}"</div>
+        </div>
+        ${badge('Pending')}
+      </div>`).join('');
+    el.innerHTML=`
+      <div class="stats-grid">
+        <div class="stat-card stat-blue"><div class="stat-icon">👥</div><div class="stat-val">${stats.totalEmployees}</div><div class="stat-lbl">Total Employees</div></div>
+        <div class="stat-card stat-green"><div class="stat-icon">✅</div><div class="stat-val">${stats.presentToday}</div><div class="stat-lbl">Present Today</div></div>
+        <div class="stat-card stat-teal"><div class="stat-icon">🏖</div><div class="stat-val">${stats.onLeaveToday}</div><div class="stat-lbl">On Leave Today</div></div>
+        <div class="stat-card stat-amber"><div class="stat-icon">⏳</div><div class="stat-val">${stats.pendingLeaves}</div><div class="stat-lbl">Pending Approvals</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 Today's Attendance — ${fmtDate(today())}</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th></tr></thead>
+        <tbody>${todayRows||'<tr><td colspan="6"><div class="empty-state" style="padding:20px"><p>No one has checked in yet today.</p></div></td></tr>'}</tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title">⏳ Pending Leave Approvals <span style="font-size:12px;font-weight:400;color:var(--muted)">${lvs.length} request(s) awaiting</span></div>
+        ${lvCards||'<div class="empty-state" style="padding:16px"><div class="empty-icon">✅</div><p>No pending leave requests. All clear!</p></div>'}
+        ${lvs.length>0?`<button class="btn btn-primary btn-sm" style="margin-top:6px" onclick="showPage('leave-requests')">Manage All Requests →</button>`:''}
+      </div>`;
+  }catch(e){ el.innerHTML=`<div class="empty-state"><div class="empty-icon">⚠️</div><p>${e.message}</p></div>`; }
+}
+
+async function renderAllAtt(){
+  const el=document.getElementById('page-all-attendance');
+  const fDate=el.dataset.date||today();
+  const fEmp=el.dataset.emp||'';
+  const fMonth=el.dataset.month||today().slice(0,7);
+  const viewMode=el.dataset.mode||'daily';
+  el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)">Loading…</div>';
+  try{
+    const [emps,att]=await Promise.all([api('GET','/employees'),api('GET',`/attendance?${viewMode==='monthly'?'month='+fMonth:'date='+fDate}${fEmp?'&empId='+fEmp:''}`)]);
+    const rows=att.map(a=>`<tr>
+      <td><div class="td-emp">${avHTML(a.empName,28)}<div class="td-name">${a.empName}</div></div></td>
+      <td><span class="badge b-navy">${a.dept}</span></td>
+      <td>${fmtDate(a.date)}</td>
+      <td>${fmtTime(a.checkIn)}</td><td>${fmtTime(a.checkOut)}</td>
+      <td style="font-weight:700;color:var(--navy)">${diffHrs(a.checkIn,a.checkOut)}</td>
+      <td>${badge(a.status)}</td></tr>`).join('');
+    const empOpts=emps.map(e=>`<option value="${e.id}" ${fEmp===e.id?'selected':''}>${e.name}</option>`).join('');
+    const curMonth=today().slice(0,7);
+    const monthlyRows=emps.map(emp=>{
+      const days=att.filter(a=>a.empId===emp.id).length;
+      const hrs=att.filter(a=>a.empId===emp.id&&a.checkOut).reduce((s,a)=>s+((new Date(a.checkOut)-new Date(a.checkIn))/3600000),0).toFixed(1);
+      return `<tr><td><div class="td-emp">${avHTML(emp.name,28)}<div class="td-name">${emp.name}</div></div></td>
+        <td><span class="badge b-navy">${emp.dept}</span></td>
+        <td style="font-weight:800;font-size:15px;color:var(--blue)">${days}</td>
+        <td style="font-weight:700;color:var(--navy)">${hrs}h</td></tr>`;
+    }).join('');
+    el.dataset.date=fDate; el.dataset.emp=fEmp; el.dataset.month=fMonth; el.dataset.mode=viewMode;
+    el.innerHTML=`
+      <div class="card">
+        <div class="tab-bar" style="margin-bottom:16px">
+          <button class="tab ${viewMode==='daily'?'active':''}" onclick="document.getElementById('page-all-attendance').dataset.mode='daily';renderAllAtt()">Daily View</button>
+          <button class="tab ${viewMode==='monthly'?'active':''}" onclick="document.getElementById('page-all-attendance').dataset.mode='monthly';renderAllAtt()">Monthly View</button>
+        </div>
+        <div class="filter-bar">
+          ${viewMode==='daily'?`<div class="form-group"><label>Date</label><input type="date" id="fa-date" value="${fDate}" max="${today()}"></div>`
+          :`<div class="form-group"><label>Month</label><select id="fa-month" style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:11px 14px;color:var(--text)">${getMonthOptions(fMonth)}</select></div>`}
+          <div class="form-group"><label>Employee</label>
+            <select id="fa-emp"><option value="">All Employees</option>${empOpts}</select>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:20px" onclick="applyAttFilter()">Apply Filter</button>
+          <button class="btn btn-secondary btn-sm" style="margin-top:20px" onclick="resetAttFilter()">Reset</button>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div class="card-title" style="margin:0">📊 Attendance Records</div>
+          <span class="badge b-navy">${att.length} record(s)</span>
+        </div>
+        <div class="tbl-wrap"><table><thead><tr><th>Employee</th><th>Dept</th><th>Date</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th></tr></thead>
+        <tbody>${rows||'<tr><td colspan="7"><div class="empty-state" style="padding:20px"><p>No records found for selected filters.</p></div></td></tr>'}</tbody></table></div>
+      </div>
+      ${viewMode==='monthly'?`<div class="card">
+        <div class="card-title">📈 Monthly Summary — ${new Date(fMonth+'-01').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Days Present</th><th>Total Hours</th></tr></thead>
+        <tbody>${monthlyRows}</tbody></table></div>
+      </div>`:''}
+    `;
+  }catch(e){ el.innerHTML=`<div class="empty-state"><div class="empty-icon">⚠️</div><p>${e.message}</p></div>`; }
+}
+function applyAttFilter(){
+  const el=document.getElementById('page-all-attendance');
+  const d=document.getElementById('fa-date'); const m=document.getElementById('fa-month');
+  const e=document.getElementById('fa-emp');
+  if(d) el.dataset.date=d.value;
+  if(m) el.dataset.month=m.value;
+  if(e) el.dataset.emp=e.value;
+  renderAllAtt();
+}
+function resetAttFilter(){
+  const el=document.getElementById('page-all-attendance');
+  el.dataset.date=today(); el.dataset.emp=''; el.dataset.month=today().slice(0,7); el.dataset.mode='daily';
+  renderAllAtt();
+}
+
+async function renderLeaveReq(){
+  const el=document.getElementById('page-leave-requests');
+  el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)">Loading…</div>';
+  try{
+    const all=await api('GET','/leaves');
+    const filtered=LEAVE_TAB==='All'?all:all.filter(l=>l.status===LEAVE_TAB);
+    const count=t=>t==='All'?all.length:all.filter(l=>l.status===t).length;
+    const cards=filtered.map(l=>`
+      <div class="card" style="margin-bottom:12px">
+        <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap">
+          ${avHTML(l.empName,46)}
+          <div style="flex:1;min-width:240px">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px">
+              <span style="font-size:16px;font-weight:900;color:var(--navy)">${l.empName}</span>
+              ${badge(l.status)}
+              <span class="badge b-teal">${l.type}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:12px">${l.dept} · Applied ${fmtDate(l.appliedOn?.split('T')[0])}</div>
+            <div style="display:flex;gap:28px;margin-bottom:12px">
+              <div class="info-item"><div class="lbl">From</div><div style="font-size:14px;font-weight:700;color:var(--navy)">${fmtDate(l.from)}</div></div>
+              <div class="info-item"><div class="lbl">To</div><div style="font-size:14px;font-weight:700;color:var(--navy)">${fmtDate(l.to)}</div></div>
+              <div class="info-item"><div class="lbl">Duration</div><div style="font-size:14px;font-weight:900;color:var(--blue)">${l.days} day(s)</div></div>
+            </div>
+            <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text2);font-style:italic">&ldquo;${l.reason}&rdquo;</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;min-width:110px">
+            ${l.status==='Pending'?`<button class="btn btn-success btn-sm" onclick="decideLeave('${l.id}','Approved')">✓ Approve</button><button class="btn btn-danger btn-sm" onclick="decideLeave('${l.id}','Rejected')">✕ Reject</button>`:''}
+            ${l.status!=='Pending'&&l.decidedOn?`<div style="font-size:11px;color:var(--muted);text-align:right">Decided by<br><strong>${l.decidedBy||'Admin'}</strong><br>${fmtDate(l.decidedOn.split('T')[0])}</div>`:''}
+          </div>
+        </div>
+      </div>`).join('');
+    el.innerHTML=`
+      <div class="tab-bar">
+        ${['Pending','Approved','Rejected','All'].map(t=>`<button class="tab ${LEAVE_TAB===t?'active':''}" onclick="LEAVE_TAB='${t}';renderLeaveReq()">${t} (${count(t)})${t==='Pending'&&count(t)>0?'<span class=notification-dot></span>':''}</button>`).join('')}
+      </div>
+      ${cards||'<div class="card"><div class="empty-state"><div class="empty-icon">📭</div><p>No '+LEAVE_TAB.toLowerCase()+' leave requests found.</p></div></div>'}`;
+  }catch(e){ el.innerHTML=`<div class="empty-state"><div class="empty-icon">⚠️</div><p>${e.message}</p></div>`; }
+}
+async function decideLeave(id,status){
+  try{ await api('PUT','/leaves/'+id,{status}); renderLeaveReq(); renderAdminDash(); }
+  catch(e){ alert('Error: '+e.message); }
+}
+
+// ══════════════════════════════════════════════
+// EMPLOYEE MANAGEMENT
+// ══════════════════════════════════════════════
+async function renderEmployees(showForm){
+  const el=document.getElementById('page-employees');
+  el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)">Loading…</div>';
+  try{
+    const emps=await api('GET','/employees');
+    const rows=emps.map(emp=>`<tr>
+      <td><div class="td-emp">${avHTML(emp.name,34)}<div><div class="td-name">${emp.name}</div><div class="td-sub">${emp.email}</div></div></div></td>
+      <td><span class="badge b-navy">${emp.dept}</span></td>
+      <td style="color:var(--text2)">${emp.phone||'—'}</td>
+      <td style="color:var(--muted)">${fmtDate(emp.joining)}</td>
+      <td style="font-weight:800;font-size:15px;color:var(--green)">${emp.totalPresent}</td>
+      <td style="font-weight:800;font-size:15px;color:var(--red)">${emp.totalLeaveDays}</td>
+      <td>${emp.pendingLeaves>0?`<span class="badge b-amber">${emp.pendingLeaves} pending</span>`:'<span class="badge b-green">None</span>'}</td>
+      <td>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-info btn-sm" onclick='openEditEmp(${JSON.stringify(emp).replace(/'/g,"&#39;")})'>✏ Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="openDeleteEmp('${emp.id}','${emp.name.replace(/'/g,\"\\'\")}')">🗑 Remove</button>
+        </div>
+      </td></tr>`).join('');
+    const formHtml=showForm?`
+      <div class="card card-accent" style="max-width:600px;margin-bottom:20px">
+        <div class="card-title">➕ Add New Employee</div>
+        <div class="two-col">
+          <div class="form-group"><label>Full Name *</label><input id="ne-name" placeholder="e.g. Ravi Verma"></div>
+          <div class="form-group"><label>Email Address *</label><input id="ne-email" type="email" placeholder="ravi@aglowrec.in"></div>
+          <div class="form-group"><label>Department</label>
+            <select id="ne-dept"><option>Recruitment</option><option>HR</option><option>Operations</option><option>Finance</option><option>IT</option><option>Management</option><option>Business Development</option></select>
+          </div>
+          <div class="form-group"><label>Phone Number</label><input id="ne-phone" placeholder="+91 XXXXXXXXXX"></div>
+          <div class="form-group"><label>Joining Date</label><input id="ne-join" type="date" value="${today()}"></div>
+          <div class="form-group"><label>Password *</label><input id="ne-pass" type="password" placeholder="Set initial password"></div>
+        </div>
+        <div id="ne-err" class="err-msg"></div>
+        <div style="display:flex;gap:10px;margin-top:18px">
+          <button class="btn btn-primary" onclick="addEmployee()">Add Employee</button>
+          <button class="btn btn-secondary" onclick="renderEmployees(false)">Cancel</button>
+        </div>
+      </div>`:'';
+    el.innerHTML=`
+      <div class="page-header">
+        <div></div>
+        ${!showForm?`<button class="btn btn-primary" onclick="renderEmployees(true)">➕ Add New Employee</button>`:''}
+      </div>
+      ${formHtml}
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+          <div class="card-title" style="margin:0">👥 All Employees</div>
+          <span class="badge b-blue">${emps.length} member(s)</span>
+        </div>
+        <div class="tbl-wrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Phone</th><th>Joined</th><th>Days Present</th><th>Leave Days</th><th>Pending Leaves</th><th>Actions</th></tr></thead>
+        <tbody>${rows||'<tr><td colspan="8"><div class="empty-state" style="padding:28px"><p>No employees yet. Click <strong>Add New Employee</strong> to get started.</p></div></td></tr>'}</tbody></table></div>
+      </div>`;
+  }catch(e){ el.innerHTML=`<div class="empty-state"><div class="empty-icon">⚠️</div><p>${e.message}</p></div>`; }
+}
+
+async function addEmployee(){
+  const name=document.getElementById('ne-name').value.trim();
+  const email=document.getElementById('ne-email').value.trim();
+  const dept=document.getElementById('ne-dept').value;
+  const phone=document.getElementById('ne-phone').value.trim();
+  const joining=document.getElementById('ne-join').value;
+  const password=document.getElementById('ne-pass').value;
+  const errEl=document.getElementById('ne-err'); errEl.style.display='none';
+  if(!name||!email||!password){ errEl.textContent='Name, email and password are required.'; errEl.style.display='block'; return; }
+  try{
+    await api('POST','/employees',{name,email,password,dept,phone,joining});
+    renderEmployees(false);
+  }catch(e){ errEl.textContent=e.message; errEl.style.display='block'; }
+}
+
+function openEditEmp(emp){
+  document.getElementById('me-id').value=emp.id;
+  document.getElementById('me-name').value=emp.name;
+  document.getElementById('me-email').value=emp.email;
+  document.getElementById('me-dept').value=emp.dept||'Recruitment';
+  document.getElementById('me-phone').value=emp.phone||'';
+  document.getElementById('me-join').value=emp.joining||'';
+  document.getElementById('me-pass').value='';
+  document.getElementById('me-err').style.display='none';
+  document.getElementById('modal-edit').classList.add('open');
+}
+async function saveEmployee(){
+  const id=document.getElementById('me-id').value;
+  const name=document.getElementById('me-name').value.trim();
+  const email=document.getElementById('me-email').value.trim();
+  const dept=document.getElementById('me-dept').value;
+  const phone=document.getElementById('me-phone').value.trim();
+  const joining=document.getElementById('me-join').value;
+  const password=document.getElementById('me-pass').value;
+  const errEl=document.getElementById('me-err'); errEl.style.display='none';
+  if(!name||!email){ errEl.textContent='Name and email are required.'; errEl.style.display='block'; return; }
+  try{
+    await api('PUT','/employees/'+id,{name,email,dept,phone,joining,...(password?{password}:{})});
+    closeModal('modal-edit'); renderEmployees();
+  }catch(e){ errEl.textContent=e.message; errEl.style.display='block'; }
+}
+
+function openDeleteEmp(id,name){
+  deleteTargetId=id;
+  document.getElementById('confirm-msg').textContent=`This will permanently remove ${name} along with all their attendance and leave records. This action cannot be undone.`;
+  document.getElementById('modal-confirm').classList.add('open');
+}
+async function confirmDelete(){
+  if(!deleteTargetId) return;
+  try{
+    await api('DELETE','/employees/'+deleteTargetId);
+    closeModal('modal-confirm'); deleteTargetId=null; renderEmployees();
+  }catch(e){ alert('Error: '+e.message); }
+}
+
+// ── Month selector helper ─────────────────────
+function getMonthOptions(selected){
+  const opts=[];
+  const now=new Date();
+  for(let i=0;i<13;i++){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    const val=d.toISOString().slice(0,7);
+    const lbl=d.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+    opts.push(`<option value="${val}" ${val===selected?'selected':''}>${lbl}</option>`);
+  }
+  return opts.join('');
+}
+</script>
+</body>
+</html>
